@@ -1,0 +1,87 @@
+:root{
+  --size: 140px;
+  --radius: 10px;
+  --bg-default: #2d9cdb;
+  --bg-checked: #27ae60;
+  --text-color: #fff;
+  --duration: 600ms;
+}
+
+/* Ocultar checkbox */
+.toggle {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Botón general */
+.btn {
+  display: inline-block;
+  width: var(--size);
+  height: calc(var(--size) / 2.5);
+  border-radius: var(--radius);
+  cursor: pointer;
+  perspective: 800px;
+  user-select: none;
+}
+
+/* Caja interna que gira */
+.btn__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bg-default);
+  color: var(--text-color);
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform var(--duration) ease, background-color var(--duration) ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 600;
+}
+
+/* Cara frontal y trasera */
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  transition: opacity calc(var(--duration)/2) linear;
+}
+
+.face--front {
+  transform: rotateY(0deg);
+  opacity: 1;
+}
+
+.face--back {
+  transform: rotateY(-180deg);
+  opacity: 0;
+}
+
+/* Cuando se presiona (checked) */
+.toggle:checked + .btn .btn__inner {
+  transform: rotateY(360deg);
+  background: var(--bg-checked);
+}
+
+.toggle:checked + .btn .face--front {
+  opacity: 0;
+  transform: rotateY(180deg);
+}
+
+.toggle:checked + .btn .face--back {
+  opacity: 1;
+  transform: rotateY(0deg);
+}
+
+/* Ajustes visuales */
+body{
+  display:flex;
+  height:100vh;
+  align-items:center;
+  justify-content:center;
+  background:#f4f6f8;
+  margin:0;
+}
